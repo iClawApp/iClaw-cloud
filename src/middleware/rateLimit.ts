@@ -27,3 +27,19 @@ export const readLimiter = rateLimit({
   legacyHeaders: false,
   message: { error: 'too many reads from this IP' },
 });
+
+export const templateCreateLimiter = rateLimit({
+  windowMs: 60 * 60_000,
+  limit: config.limits.templateCreatePerIpPerHour,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'too many templates created from this IP — slow down a bit' },
+});
+
+export const templateReadLimiter = rateLimit({
+  windowMs: 60_000,
+  limit: config.limits.templateReadPerIpPerMinute,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'too many template reads from this IP' },
+});

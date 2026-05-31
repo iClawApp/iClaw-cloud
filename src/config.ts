@@ -72,6 +72,12 @@ const RawConfigSchema = z.object({
   /** Per-IP read-share rate limit (requests per minute). */
   READ_RATE_LIMIT_PER_IP_MINUTE: z.coerce.number().int().positive().default(60),
 
+  /** Per-IP template create rate limit (requests per hour). */
+  TEMPLATE_CREATE_RATE_LIMIT_PER_IP_HOUR: z.coerce.number().int().positive().default(10),
+
+  /** Per-IP template catalog read rate limit (requests per minute). */
+  TEMPLATE_READ_RATE_LIMIT_PER_IP_MINUTE: z.coerce.number().int().positive().default(120),
+
   /**
    * Allowed TTL bounds (in days). The client picks within these.
    * Lower bound: prevents instant-burn shares from being "permanent" by
@@ -169,6 +175,8 @@ export const config = Object.freeze({
     maxPayloadBytes: raw.MAX_PAYLOAD_BYTES,
     createPerIpPerHour: raw.RATE_LIMIT_PER_IP_HOUR,
     readPerIpPerMinute: raw.READ_RATE_LIMIT_PER_IP_MINUTE,
+    templateCreatePerIpPerHour: raw.TEMPLATE_CREATE_RATE_LIMIT_PER_IP_HOUR,
+    templateReadPerIpPerMinute: raw.TEMPLATE_READ_RATE_LIMIT_PER_IP_MINUTE,
   }),
 
   ttl: Object.freeze({

@@ -4,6 +4,7 @@
  *   /                  → landing page (static)
  *   /s/:id             → viewer page (static; JS decrypts client-side)
  *   /api/shares/*      → ciphertext storage API
+ *   /api/templates/*   → AI worker catalog (MongoDB)
  *   /healthz           → liveness probe
  *
  * Order matters: rate limiters and CORS need to run before the routers, and
@@ -20,6 +21,7 @@ import cors from 'cors';
 import { config } from './config';
 import { connectToDb, disconnectFromDb } from './db';
 import { sharesRouter } from './routes/shares';
+import { templatesRouter } from './routes/templates';
 import { errorHandler } from './middleware/errorHandler';
 
 const PUBLIC_DIR = path.resolve(__dirname, '../public');
@@ -84,6 +86,7 @@ function buildApp(): express.Express {
   });
 
   app.use('/api/shares', sharesRouter);
+  app.use('/api/templates', templatesRouter);
 
   // Static viewer: any path that looks like /s/<id> serves the same SPA.
   app.get(/^\/s\/[A-Za-z0-9_-]{6,32}\/?$/, (_req, res) => {
